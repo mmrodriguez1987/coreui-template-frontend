@@ -57,32 +57,32 @@ Run installation commands from the **application where you want to use the skill
 
 ### From GitHub
 
-Replace `OWNER/REPOSITORY` with this repository's GitHub location:
+Install straight from this repository on GitHub:
 
 ```sh
-npx skills add OWNER/REPOSITORY --skill coreui-pro
+npx skills add mmrodriguez1987/coreui-template-frontend --skill coreui-pro
 ```
 
 Select your agent interactively, or target Claude Code explicitly:
 
 ```sh
-npx skills add OWNER/REPOSITORY --skill coreui-pro --agent claude-code
+npx skills add mmrodriguez1987/coreui-template-frontend --skill coreui-pro --agent claude-code
 ```
 
 The [skills CLI documentation](https://github.com/vercel-labs/skills) describes source formats and agent selection. Running through `npx` requires Node/npm and registry access; installing this skill does not install CoreUI Pro.
 
 ### From a local checkout
 
-Replace the path with the location of your cloned skill repository:
+Clone the repository (`git clone https://github.com/mmrodriguez1987/coreui-template-frontend.git`), then replace the path with the location of your clone:
 
 ```sh
-npx skills add /path/to/coreui-pro-agent-skill --skill coreui-pro
+npx skills add /path/to/coreui-template-frontend --skill coreui-pro
 ```
 
 To check discovery without installing:
 
 ```sh
-npx skills add /path/to/coreui-pro-agent-skill --list
+npx skills add /path/to/coreui-template-frontend --list
 ```
 
 ### Manual installation for Claude Code
@@ -91,7 +91,7 @@ From the consuming application, if `.claude/skills/coreui-pro` does not already 
 
 ```sh
 mkdir -p .claude/skills
-cp -R /path/to/coreui-pro-agent-skill/skills/coreui-pro .claude/skills/coreui-pro
+cp -R /path/to/coreui-template-frontend/skills/coreui-pro .claude/skills/coreui-pro
 ```
 
 Copy the entire folder, including references, examples and its license. Review differences before replacing an existing installation. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills) for discovery and invocation behavior.
@@ -161,7 +161,7 @@ Examples use synthetic content and documented adapter contracts. Connect them to
 │       ├── SKILL.md
 │       ├── LICENSE
 │       ├── references/          # Architecture and task-specific guidance
-│       └── examples/            # Six original Vue teaching examples
+│       └── examples/            # Eight original Vue teaching examples
 └── tests/
     ├── requirements.txt
     ├── validate.py
@@ -183,7 +183,7 @@ python3 -m venv .venv
 
 The validator checks metadata, local links, resource reachability, license consistency and common publication hazards. Optional checks compare against local licensed source and compile the original examples using a consuming application's Vue compiler.
 
-For version 1.3, metadata/package checks, seven validator tests and compilation of all eight Vue examples passed. Browser interactions, real backend integration and live-agent scenarios remain separate checks to run in a private consumer application.
+For version 1.3, metadata/package checks, the eight validator unit tests (`tests/test_validator.py`) and compilation of all eight Vue examples passed. Browser interactions, real backend integration and live-agent scenarios remain separate checks to run in a private consumer application.
 
 See [validation instructions and results](skill-validation.md) and the [behavioral scenario suite](tests/scenarios.md). Heuristic content checks do not replace manual review of publication files and history.
 
